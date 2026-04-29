@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD P'Champ 25th 🐱🚀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&family=Mitr:wght@300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-space: #050a18;
+            --primary-cute: #ffb7c5;
+            --secondary-cute: #a0e7e5;
+            --text-light: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        * { box-sizing: border-box; }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--bg-space);
+            overflow: hidden;
+            color: var(--text-light);
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        #tsparticles {
+            position: fixed; width: 100%; height: 100%;
+            top: 0; left: 0; z-index: -1;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 50px 40px;
+            text-align: center;
+            width: 90%; max-width: 450px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 30px rgba(255, 183, 197, 0.15);
+            z-index: 10;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .cat-image-container {
+            width: 180px; height: 180px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            border: 6px solid var(--primary-cute);
+            box-shadow: 0 0 30px var(--primary-cute);
+            overflow: hidden;
+            position: relative;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        .cat-image-container img {
+            width: 110%; height: auto;
+            position: absolute;
+            top: 45%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h2 { color: var(--primary-cute); text-shadow: 0 0 10px rgba(255, 183, 197, 0.5); font-family: 'Mitr', sans-serif; }
+        p { font-weight: 300; opacity: 0.8; font-size: 0.95rem; line-height: 1.6; }
+
+        .pin-input {
+            background: rgba(255, 255, 255, 0.95);
+            border: none; padding: 18px;
+            border-radius: 20px;
+            width: 100%; max-width: 200px;
+            font-size: 2rem; text-align: center;
+            color: var(--bg-space);
+            margin: 30px 0;
+            outline: none;
+            letter-spacing: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-cute), #ff8ea3);
+            color: #5d1c2a;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+
+        .hidden { display: none; opacity: 0; transform: scale(0.9); }
+        .fade-in { display: block; animation: fadeIn 1s forwards; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .typing-text {
+            font-size: 1.8rem;
+            min-height: 60px;
+            margin: 20px 0;
+            color: var(--secondary-cute);
+            font-family: 'Mitr', sans-serif;
+        }
+
+        .cake-icon { width: 150px; height: 150px; margin: 30px auto; border-radius: 20px; overflow: hidden; position: relative; }
+        .cake-icon img { width: 100%; height: auto; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+        .wish-container { display: flex; align-items: flex-start; gap: 20px; margin-top: 25px; text-align: left; }
+        .mo-image-container { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; border: 3px solid var(--secondary-cute); flex-shrink: 0; position: relative;}
+        .mo-image-container img { width: 100%; height: auto; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+        .wish-box {
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="tsparticles"></div>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.mboxmusic.com/music/download/32415" type="audio/mpeg">
+    </audio>
+    
+    <audio id="click-sound"><source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg"></audio>
+    <audio id="typing-sound"><source src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" type="audio/mpeg"></audio>
+    <audio id="magic-sound"><source src="https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.min.mp3" type="audio/mpeg"></audio>
+
+    <div class="card">
+        <div id="login-section">
+            <div class="cat-image-container">
+                <img src="https://storage.googleapis.com/m-ex_bucket/HBDChamp/IMG_1311.png" alt="Space Cat Birthday"> 
+            </div>
+            <h2>สุขสันต์วันเกิดนะค้าบ 🎂</h2>
+            <p>กรุณายืนยันความน่ารักด้วย <br> วันเกิดพี่แชมป์ (ววดด)</p>
+            <input type="text" id="pin" class="pin-input" placeholder="0000" maxlength="4" oninput="playTyping()">
+            <br>
+            <button class="btn" onclick="checkPin()">ยืนยันความรัก 💙</button>
+        </div>
+
+        <div id="main-content" class="hidden">
+            <div id="step1">
+                <h2>เย้! รหัสถูกต้อง ✨</h2>
+                <div id="msg" class="typing-text"></div>
+                <button id="next-btn" class="btn hidden" onclick="showCake()">
+                    <img src="image_0.png" alt="Gift Box" style="width: 25px; height: 25px; vertical-align: middle; margin-right: 8px;"> รับของขวัญ 🎁
+                </button>
+            </div>
+
+            <div id="step2" class="hidden">
+                <h2>คำอธิษฐานของพี่แชมป์...</h2>
+                <div class="cake-icon">
+                    <img src="image_1.png" alt="Cosmic Cake">
+                </div>
+                <p>ขอให้ทุกความปรารถนาของพี่แชมป์เป็นจริงนะค้าบ</p>
+                <div class="wish-container">
+                    <div class="mo-image-container">
+                        <img src="image_2.png" alt="Little Mo">
+                    </div>
+                    <div class="wish-box">
+                        <strong style="color: var(--primary-cute);">Happy 25th Birthday P'Champ!</strong><br>
+                        <span id="final-wish"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function playTyping() { document.getElementById('typing-sound').currentTime = 0; document.getElementById('typing-sound').play(); }
+        function playClick() { document.getElementById('click-sound').play(); }
+        function playMagic() { document.getElementById('magic-sound').play(); }
+
+        tsParticles.load("tsparticles", {
+            particles: {
+                number: { value: 100, density: { enable: true, value_area: 800 } },
+                color: { value: ["#ffffff", "#ffb7c5", "#a0e7e5"] },
+                shape: { type: "circle" },
+                opacity: { value: 0.8, random: true },
+                size: { value: 3, random: true },
+                move: { enable: true, speed: 0.5, direction: "bottom", out_mode: "out" }
+            }
+        });
+
+        function checkPin() {
+            playClick();
+            const pinInput = document.getElementById('pin').value;
+            if (pinInput === "3004") {
+                playMagic();
+                const music = document.getElementById('bg-music');
+                music.play().catch(e => console.log("Audio play failed"));
+                
+                document.getElementById('login-section').style.display = 'none';
+                const mainContent = document.getElementById('main-content');
+                mainContent.classList.remove('hidden');
+                mainContent.classList.add('fade-in');
+                startTyping();
+            } else {
+                alert("รหัสไม่ถูกนะคนน่ารัก! ลองใหม่อีกทีนะค้าบ");
+                document.getElementById('pin').value = '';
+            }
+        }
+
+        function startTyping() {
+            const messages = ["3...", "2...", "1...", "Happy Birthday P’Champ! 💙"];
+            if (msgIndex < messages.length) {
+                document.getElementById('msg').innerText = messages[msgIndex++];
+                setTimeout(startTyping, 1200);
+            } else {
+                document.getElementById('next-btn').classList.remove('hidden');
+                document.getElementById('next-btn').classList.add('fade-in');
+            }
+        }
+
+        function showCake() {
+            playClick();
+            document.getElementById('step1').classList.add('hidden');
+            const step2 = document.getElementById('step2');
+            step2.classList.remove('hidden');
+            step2.classList.add('fade-in');
+            typeWish();
+        }
+
+        function typeWish() {
+            const text = "สุขสันต์วันเกิดปีที่ 25 นะค้าบพี่แชมป์ 💙 ขอให้ปีนี้เป็นปีที่ยอดเยี่ยมที่สุดเลย มีแต่รอยยิ้ม ความสุข และประสบความสำเร็จในทุกๆ เรื่องนะค้าบ ขอบคุณที่เติบโตมาอย่างดีและน่ารักแบบนี้เสมอ ขอให้มีความสุขในทุกๆ วัน รักนะค้าบจากน้องโม ✨";
+            let i = 0;
+            const finalWishSpan = document.getElementById('final-wish');
+            function run() {
+                if (i < text.length) {
+                    finalWishSpan.innerHTML += text.charAt(i++);
+                    setTimeout(run, 60);
+                }
+            }
+            run();
+        }
+    </script>
+</body>
+</html>
